@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>PENTAS PAI KEC. PAMANUKAN 2026 | Sistem Penilaian</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f5f1e8;
+            background-image: radial-gradient(circle at 10% 20%, rgba(212,175,55,0.08) 0%, transparent 40%);
+            color: #2e3b2c;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+        .app-container {
+            max-width: 580px;
+            width: 100%;
+            background: rgba(255,251,245,0.97);
+            backdrop-filter: blur(20px);
+            border-radius: 2.8rem;
+            box-shadow: 0 30px 60px -15px rgba(0,0,0,0.3);
+            padding: 1.8rem 1.3rem;
+            border: 1px solid rgba(212,175,55,0.35);
+            margin: 0.5rem 0;
+        }
+        .logo-area { display: flex; flex-direction: column; align-items: center; margin-bottom: 1.2rem; }
+        .logo-img {
+            width: 90px; height: 90px; border-radius: 50%; object-fit: cover;
+            border: 3px solid #b49450; padding: 5px; background: #fffef7;
+            box-shadow: 0 10px 25px rgba(180,130,50,0.3); animation: softPulse 3s infinite;
+        }
+        @keyframes softPulse {
+            0%{box-shadow:0 10px 25px rgba(180,130,50,0.3)}
+            50%{box-shadow:0 10px 35px rgba(180,130,50,0.55)}
+            100%{box-shadow:0 10px 25px rgba(180,130,50,0.3)}
+        }
+        .app-title { font-family:'Amiri',serif; font-size:2.4rem; font-weight:700; color:#2c5e2e; text-align:center; }
+        .app-subtitle { font-size:0.9rem; font-weight:600; color:#6b5a3e; background:#f3ede1; padding:0.2rem 1.2rem; border-radius:30px; }
+        .islamic-pattern { font-size:1.3rem; letter-spacing:6px; color:#b49450; margin:0.4rem 0; }
+        .card { background:#fff; border-radius:2rem; padding:1.6rem 1.3rem; margin:1.2rem 0; box-shadow:0 12px 28px -10px rgba(0,0,0,0.1); border:1px solid #e4d5b6; }
+        .input-group { margin-bottom:1.2rem; }
+        label { font-weight:600; font-size:0.9rem; color:#4a5c3a; display:block; margin-bottom:0.3rem; }
+        select, input { width:100%; padding:0.85rem 1rem; border-radius:2rem; border:1px solid #dccaa4; background:#fcfaf5; font-family:'Poppins',sans-serif; font-size:0.95rem; outline:none; transition:0.2s; }
+        select:focus, input:focus { border-color:#b49450; box-shadow:0 0 0 3px rgba(180,148,80,0.2); }
+        .btn {
+            background: linear-gradient(135deg, #1e4a2b, #2c5e2e); color: white; border: none;
+            padding: 1rem 1.5rem; border-radius: 2.5rem; font-weight: 700; font-size: 1rem;
+            width: 100%; cursor: pointer; transition: 0.25s;
+            box-shadow: 0 10px 22px rgba(30,70,20,0.35); letter-spacing: 0.5px; margin-top: 0.5rem; text-transform: uppercase;
+        }
+        .btn:hover { background:#1e4a2b; transform:translateY(-1px); }
+        .btn-outline { background:transparent; border:2px solid #2c5e2e; color:#2c5e2e; box-shadow:none; }
+        .btn-small { padding:0.6rem 1.2rem; font-size:0.85rem; width:auto; display:inline-block; }
+        .welcome-text { font-size:1rem; background:#e9f0e1; padding:0.7rem 1rem; border-radius:2rem; color:#1e4620; font-weight:700; text-align:center; margin:0.8rem 0 1.2rem; border:1px solid #b49450; }
+        .table-responsive { overflow-x:auto; margin:1rem 0; border-radius:1rem; }
+        table { width:100%; border-collapse:collapse; font-size:0.73rem; background:#fffef9; border-radius:1rem; overflow:hidden; white-space:nowrap; }
+        th { background:#2c5e2e; color:white; padding:0.7rem 0.5rem; font-weight:600; text-align:center; }
+        td { padding:0.5rem 0.5rem; border-bottom:1px solid #ddd6c4; text-align:center; }
+        .hidden { display:none !important; }
+        .mt-2 { margin-top:1rem; }
+        .loading-overlay { position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); display:flex; align-items:center; justify-content:center; z-index:999; }
+        .loading-box { background:white; padding:2rem; border-radius:2rem; text-align:center; }
+        .spinner { border:4px solid #f3f3f3; border-top:4px solid #2c5e2e; border-radius:50%; width:50px; height:50px; animation:spin 1s linear infinite; margin:0 auto 1rem; }
+        @keyframes spin { 0%{transform:rotate(0deg)} 100%{transform:rotate(360deg)} }
+        .badge { background:#b49450; color:white; padding:0.2rem 0.7rem; border-radius:1rem; font-size:0.7rem; }
+    </style>
+</head>
+<body>
+    <div class="loading-overlay hidden" id="loadingOverlay"><div class="loading-box"><div class="spinner"></div><p style="font-weight:600;">Menyimpan data...</p></div></div>
+
+    <div id="introOverlay" style="position:fixed;top:0;left:0;width:100%;height:100%;background:#f5f1e8;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:9999;">
+        <img src="https://i.ibb.co.com/9kNcXrwn/logo-kkg-pai.png" alt="Logo" style="width:130px;height:130px;border-radius:50%;border:4px solid #b49450;padding:6px;background:white;box-shadow:0 20px 40px rgba(0,0,0,0.3);margin-bottom:1.5rem;" onerror="this.src='data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20100%20100%22%3E%3Ccircle%20cx=%2250%22%20cy=%2250%22%20r=%2245%22%20fill=%22%232c5e2e%22/%3E%3Ctext%20x=%2250%22%20y=%2265%22%20text-anchor=%22middle%22%20fill=%22white%22%20font-size=%2224%22%3EPAI%3C/text%3E%3C/svg%3E';">
+        <div style="font-family:'Amiri',serif;font-size:1.8rem;color:#2c5e2e;text-align:center;padding:0 2rem;font-weight:700;" id="randomQuote"></div>
+        <div style="font-size:1rem;color:#6b5a3e;font-style:italic;margin-bottom:1.5rem;" id="randomAuthor"></div>
+        <div style="width:200px;height:6px;background:#e0d3b8;border-radius:10px;overflow:hidden;"><div id="progressFill" style="height:100%;width:0%;background:#b49450;border-radius:10px;"></div></div>
+        <p style="margin-top:0.8rem;font-size:0.85rem;color:#8b7a5e;">Menyambungkan ke server...</p>
+    </div>
+
+    <div class="app-container" id="appContainer" style="display:none;">
+        <div class="logo-area">
+            <img src="https://i.ibb.co.com/9kNcXrwn/logo-kkg-pai.png" alt="Logo KKG PAI" class="logo-img" onerror="this.src='data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20100%20100%22%3E%3Ccircle%20cx=%2250%22%20cy=%2250%22%20r=%2245%22%20fill=%22%232c5e2e%22/%3E%3Ctext%20x=%2250%22%20y=%2265%22%20text-anchor=%22middle%22%20fill=%22white%22%20font-size=%2222%22%3EPAI%3C/text%3E%3C/svg%3E';">
+            <div class="app-title">PENTAS PAI</div>
+            <div class="app-subtitle">KEC. PAMANUKAN 1447H/2026M</div>
+            <div class="islamic-pattern">﷽ • ✦ • ﷽</div>
+        </div>
+        <div id="dynamicContent"></div>
+    </div>
+
+    <script>
+        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycby5qBKnsRbPHxlXwTfZVp6dnDYHVcWnuhvN1PvJB7FAAxciJQhuRLGTxWafnrXUynb0/exec';
+        const DAFTAR_SD = ["SD BUNDA MARIA","SD AL-KAWAKIB","SD NEGERI BAKTISARI","SD NEGERI BUDI DAYA","SD NEGERI BUDI UTAMA","SD NEGERI EKASARI","SD NEGERI KARYABAKTI","SD NEGERI KARYA BINANGKIT","SD NEGERI KARYA UTAMA","SD NEGERI MEDANGSARI","SD NEGERI MULYASARI","SD NEGERI PALASARI","SD NEGERI PAMANUKAN 1","SD NEGERI PAMANUKAN II","SD NEGERI PAMANUKAN III","SD NEGERI PAMANUKAN IV","SD NEGERI PAMANUKAN SEBRANG I","SD NEGERI PAMANUKAN V","SD NEGERI PAMANUKAN VII","SD NEGERI PAMANUKAN VIII","SD NEGERI RAHAYU KECAMATAN PAMANUKAN","SD NEGERI RANCAHILIR","SD NEGERI SUKAMAHI","SD NEGERI SUKAMULYA","SD SWASTA TAMAN SISWA","SDIT QURROTA A'YUN PAMANUKAN","SDIT MISHBAHUL HUDA"];
+        const USERS = {
+            "ikmaya":{password:"lccp2026",role:"koordinator",nama:"IKMAYA",lomba:"LCC PAI",kode:"LCC",tipe:"regu"},
+            "inggit":{password:"pidato2026",role:"koordinator",nama:"INGGIT SRI RAHAYU",lomba:"Da'i Cilik",kode:"LDC",tipe:"individu"},
+            "ela":{password:"mhq2026",role:"koordinator",nama:"ELA NURLAELA",lomba:"MHQ",kode:"MHQ",tipe:"individu"},
+            "muslih":{password:"mtq2026",role:"koordinator",nama:"MUSLIH ADITIA I",lomba:"MTQ",kode:"MTQ",tipe:"individu"},
+            "adec":{password:"kaligrafi2026",role:"koordinator",nama:"ADE CUNENGSIH",lomba:"Kaligrafi",kode:"LKI",tipe:"individu"},
+            "juanda":{password:"adzan2026",role:"koordinator",nama:"JUANDA",lomba:"Adzan",kode:"LPA",tipe:"individu"},
+            "miftah":{password:"sholat2026",role:"koordinator",nama:"MIFTAH SUTRISNA",lomba:"Praktik Sholat",kode:"LPSB",tipe:"regu"},
+            "ended":{password:"adminendah",role:"admin",nama:"ENDED (Ketua KKG)"},
+            "haerudin":{password:"ketua2026",role:"admin",nama:"HAERUDIN A.S (Ketua Panitia)"},
+            "iin":{password:"sekretaris26",role:"admin",nama:"IIN SOLIHIN (Sekretaris)"}
+        };
+        const KRITERIA = {
+            LCC:[{nama:"Skor Akhir",min:0,max:300}],
+            LDC:[{nama:"Kesesuaian tema & isi",min:15,max:30},{nama:"Sistematika",min:15,max:30},{nama:"Penguasaan Materi",min:20,max:40},{nama:"Gaya Bahasa",min:15,max:30},{nama:"Ekspresi & Retorika",min:15,max:30},{nama:"Ketepatan Ayat/Hadits",min:15,max:30},{nama:"Ketepatan Waktu",min:5,max:10}],
+            MHQ:[{nama:"Tajwid",min:25,max:50},{nama:"Fashahah wal Adab",min:25,max:50},{nama:"Tahfidz (Hafalan)",min:50,max:100}],
+            MTQ:[{nama:"Tajwid & Makharijul Huruf",min:30,max:60},{nama:"Fashahah wal Adab",min:20,max:40},{nama:"Suara",min:20,max:40},{nama:"Lagu/Naghmah",min:30,max:60}],
+            LKI:[{nama:"Ketepatan Kaidah Tulisan",min:50,max:100},{nama:"Kebersihan & Keindahan",min:5,max:10},{nama:"Keserasian Warna & Ornamen",min:45,max:90}],
+            LPA:[{nama:"Tajwid & Fashohah",min:50,max:100},{nama:"Irama & Suara",min:50,max:100},{nama:"Adab & Kerapihan",min:15,max:25},{nama:"Do'a sesudah Adzan",min:15,max:25}],
+            LPSB:[{nama:"Kesempurnaan Bacaan",min:50,max:100},{nama:"Kesempurnaan Gerakan",min:50,max:100},{nama:"Pakaian",min:25,max:50}]
+        };
+        let currentUser=null;
+        async function apiCall(action,params={}){
+            try{let url=SCRIPT_URL+'?action='+action;for(const[key,value]of Object.entries(params)){url+='&'+key+'='+encodeURIComponent(value);}const response=await fetch(url);return await response.text();}
+            catch(e){console.error('API Error:',e);return null;}
+        }
+        function showLoading(){document.getElementById('loadingOverlay').classList.remove('hidden');}
+        function hideLoading(){document.getElementById('loadingOverlay').classList.add('hidden');}
+        async function loadPeserta(kode){const data=await apiCall('getPeserta',{kode_lomba:kode});if(data){try{return JSON.parse(data);}catch(e){return[];}}return[];}
+        async function getNilaiFromServer(kode){const data=await apiCall('getNilai',{kode_lomba:kode});if(data){try{return JSON.parse(data);}catch(e){return[];}}return[];}
+        function login(u,p){const user=USERS[u.toLowerCase()];if(user&&user.password===p){currentUser=user;renderApp();}else{alert('Username atau password salah!');}}
+        function logout(){currentUser=null;renderApp();}
+        function renderApp(){
+            const c=document.getElementById('dynamicContent');
+            if(!currentUser){c.innerHTML='<div class="card"><div style="text-align:center;font-weight:700;font-size:1.3rem;margin-bottom:1.2rem;color:#2c5e2e;">MASUK SISTEM PENILAIAN</div><div class="input-group"><label>Username</label><input type="text" id="usernameInput" placeholder="Masukkan username" autocomplete="off"></div><div class="input-group"><label>Password</label><input type="password" id="passwordInput" placeholder="Password" autocomplete="new-password"></div><button class="btn" id="loginBtn">Masuk</button></div>';document.getElementById('loginBtn').addEventListener('click',()=>{const u=document.getElementById('usernameInput').value.trim();const p=document.getElementById('passwordInput').value.trim();if(u&&p)login(u,p);});}
+            else if(currentUser.role==='koordinator'){renderKoordinatorPanel(c);}else if(currentUser.role==='admin'){renderAdminPanel(c);}
+        }
+        async function renderKoordinatorPanel(c){
+            const kode=currentUser.kode,pesertaList=await loadPeserta(kode),tipe=currentUser.tipe||'individu';
+            let h='<div class="welcome-text">'+currentUser.nama+' - '+currentUser.lomba+' <span class="badge">'+pesertaList.length+'</span></div>';
+            h+='<div class="card"><div style="font-weight:700;margin-bottom:0.8rem;">Pilih Peserta</div><select id="pesertaSelect"><option value="">- Pilih -</option>';
+            pesertaList.forEach(function(p){h+='<option value="'+p.id+'">'+p.nama+' - '+p.sekolah+'</option>';});
+            h+='</select><div id="formNilaiContainer" class="mt-2"></div><button class="btn mt-2" id="simpanNilaiBtn" style="display:none;">Simpan Nilai</button></div>';
+            h+='<div class="card"><div style="font-weight:700;margin-bottom:0.8rem;">Tambah Manual</div><select id="sekolahSelect"><option value="">- Sekolah -</option>';
+            DAFTAR_SD.forEach(function(s){h+='<option value="'+s+'">'+s+'</option>';});
+            h+='</select><input type="text" id="namaPesertaInput" placeholder="Nama" style="margin-top:0.5rem;"><button class="btn mt-2" id="tambahPesertaBtn">Tambah</button></div>';
+            h+='<div class="card"><div style="font-weight:700;">Review</div><div id="reviewNilai">Memuat...</div></div>';
+            h+='<button class="btn btn-outline mt-2" id="logoutBtn">Keluar</button>';c.innerHTML=h;
+            document.getElementById('tambahPesertaBtn').addEventListener('click',async()=>{const s=document.getElementById('sekolahSelect').value,n=document.getElementById('namaPesertaInput').value.trim();if(!s||!n){alert('Lengkapi!');return;}showLoading();await apiCall('savePeserta',{id:kode+'-m-'+Date.now(),kode_lomba:kode,nama:n,sekolah:s,koordinator:currentUser.nama});hideLoading();renderKoordinatorPanel(c);});
+            document.getElementById('pesertaSelect').addEventListener('change',function(){const pid=this.value,fc=document.getElementById('formNilaiContainer'),sb=document.getElementById('simpanNilaiBtn');if(pid){const kr=KRITERIA[kode];let fh='';kr.forEach(function(k,i){fh+='<div class="input-group"><label>'+k.nama+' ('+k.min+'-'+k.max+')</label><input type="number" id="nilai_'+i+'" min="'+k.min+'" max="'+k.max+'" placeholder="'+k.min+'-'+k.max+'"></div>';});fc.innerHTML=fh;sb.style.display='block';}else{fc.innerHTML='';sb.style.display='none';}});
+            document.getElementById('simpanNilaiBtn').addEventListener('click',async()=>{const pid=document.getElementById('pesertaSelect').value,p=pesertaList.find(x=>x.id===pid);if(!pid||!p){alert('Pilih!');return;}const kr=KRITERIA[kode],nilai=[];let vld=true;kr.forEach(function(k,i){const v=parseInt(document.getElementById('nilai_'+i).value);if(isNaN(v)||v<k.min||v>k.max)vld=false;nilai.push(v||0);});if(!vld){alert('Nilai tidak sesuai!');return;}const total=nilai.reduce((a,b)=>a+b,0);showLoading();await apiCall('saveNilai',{id:kode+'-n-'+Date.now(),kode_lomba:kode,id_peserta:pid,nama_peserta:p.nama,sekolah:p.sekolah,nilai_1:nilai[0]||0,nilai_2:nilai[1]||0,nilai_3:nilai[2]||0,nilai_4:nilai[3]||0,nilai_5:nilai[4]||0,nilai_6:nilai[5]||0,nilai_7:nilai[6]||0,total:total,koordinator:currentUser.nama});hideLoading();alert('Tersimpan!');updateReviewKoordinator(kode);});
+            document.getElementById('logoutBtn').addEventListener('click',logout);updateReviewKoordinator(kode);
+        }
+        async function updateReviewKoordinator(kode){const div=document.getElementById('reviewNilai');if(!div)return;const nd=await getNilaiFromServer(kode),kr=KRITERIA[kode];let h='<div class="table-responsive"><table><thead><tr><th>Peserta</th><th>Sekolah</th>';kr.forEach(k=>h+='<th>'+k.nama.substring(0,7)+'</th>');h+='<th>Total</th></tr></thead><tbody>';if(nd.length===0)h+='<tr><td colspan="99">-</td></tr>';else nd.forEach(r=>{h+='<tr><td><strong>'+r.nama_peserta+'</strong></td><td>'+r.sekolah+'</td>';[r.nilai_1,r.nilai_2,r.nilai_3,r.nilai_4,r.nilai_5,r.nilai_6,r.nilai_7].forEach(v=>{if(v!==undefined)h+='<td>'+v+'</td>';});h+='<td style="background:#e9f0e1;font-weight:700;">'+r.total+'</td></tr>';});h+='</tbody></table></div>';div.innerHTML=h;}
+        async function renderAdminPanel(c){let h='<div class="welcome-text">ADMIN - '+currentUser.nama+'</div>';h+='<div class="card"><div style="font-weight:700;">REKAP PENILAIAN</div><div id="adminRekap">Memuat...</div><button class="btn btn-small mt-2" id="cetakRekapBtn">Cetak</button></div>';h+='<button class="btn btn-outline mt-2" id="logoutBtn">Keluar</button>';c.innerHTML=h;document.getElementById('logoutBtn').addEventListener('click',logout);document.getElementById('cetakRekapBtn').addEventListener('click',cetakRekap);renderAdminRekap();}
+        async function renderAdminRekap(){const div=document.getElementById('adminRekap');if(!div)return;let h='';for(const[kode]of Object.entries(KRITERIA)){const nd=await getNilaiFromServer(kode);if(nd.length===0)continue;h+='<div style="margin-bottom:1.5rem;background:#fefcf7;padding:1rem;border-radius:1.5rem;"><strong>'+kode+' ('+nd.length+')</strong><div class="table-responsive"><table><thead><tr><th>Peserta</th><th>Sekolah</th>';KRITERIA[kode].forEach(k=>h+='<th>'+k.nama.substring(0,6)+'</th>');h+='<th>Total</th><th>Oleh</th></tr></thead><tbody>';nd.forEach(r=>{h+='<tr><td>'+r.nama_peserta+'</td><td>'+r.sekolah+'</td>';[r.nilai_1,r.nilai_2,r.nilai_3,r.nilai_4,r.nilai_5,r.nilai_6,r.nilai_7].forEach(v=>{if(v!==undefined)h+='<td>'+v+'</td>';});h+='<td style="font-weight:700;">'+r.total+'</td><td>'+r.koordinator+'</td></tr>';});h+='</tbody></table></div></div>';}if(!h)h='<p>Belum ada data.</p>';div.innerHTML=h;}
+        async function cetakRekap(){let t="REKAP PENTAS PAI KEC. PAMANUKAN 2026\n\n";for(const[kode]of Object.entries(KRITERIA)){const d=await getNilaiFromServer(kode);if(d.length===0)continue;t+='KATEGORI: '+kode+'\n';d.forEach(r=>{let n=[r.nilai_1,r.nilai_2,r.nilai_3,r.nilai_4,r.nilai_5,r.nilai_6,r.nilai_7].filter(v=>v!==undefined).join(',');t+='- '+r.nama_peserta+' ('+r.sekolah+') | Nilai: '+n+' | TOTAL: '+r.total+' | Oleh: '+r.koordinator+'\n';});t+='\n';}const b=new Blob([t],{type:'text/plain;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='REKAP_PENTAS_PAI_2026.txt';a.click();}
+        const quotes=[{text:"Sebaik-baik manusia adalah yang paling bermanfaat bagi orang lain.",author:"HR. Ahmad"},{text:"Ilmu tanpa amal bagaikan pohon tanpa buah.",author:"Hikmah"},{text:"Sesungguhnya Allah mencintai orang yang berbuat baik.",author:"QS. Al-Baqarah: 195"}];
+        const q=quotes[Math.floor(Math.random()*quotes.length)];
+        document.getElementById('randomQuote').textContent='"'+q.text+'"';document.getElementById('randomAuthor').textContent='- '+q.author;
+        const pf=document.getElementById('progressFill');let w=0;const iv=setInterval(function(){w++;pf.style.width=w+'%';if(w>=100){clearInterval(iv);document.getElementById('introOverlay').style.opacity='0';setTimeout(function(){document.getElementById('introOverlay').style.display='none';document.getElementById('appContainer').style.display='block';renderApp();},500);}},100);
+    </script>
+</body>
+</html>
